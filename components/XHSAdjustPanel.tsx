@@ -1,5 +1,5 @@
 import React from 'react';
-import { XHSConfig, XHSAspectRatio, XHSFontSize, XHSTextAlign } from '../types';
+import { XHSConfig, XHSAspectRatio, XHSFontSize, XHSTextAlign, DEFAULT_XHS_CONFIG } from '../types';
 import { AlignLeft, AlignCenter, AlignRight } from 'lucide-react';
 
 interface XHSAdjustPanelProps {
@@ -174,7 +174,11 @@ const XHSAdjustPanel: React.FC<XHSAdjustPanelProps> = ({
         <div>
           <div className="flex justify-between items-center mb-3">
             <label className="text-sm font-medium text-text-main">内边距</label>
-            <span className="text-sm text-text-sub">{config.padding}px</span>
+            <span className="text-sm text-text-sub">
+              {config.padding === DEFAULT_XHS_CONFIG.padding
+                ? '默认'
+                : `${config.padding - DEFAULT_XHS_CONFIG.padding > 0 ? '+' : ''}${config.padding - DEFAULT_XHS_CONFIG.padding}px`}
+            </span>
           </div>
           <input
             type="range"
@@ -189,6 +193,7 @@ const XHSAdjustPanel: React.FC<XHSAdjustPanelProps> = ({
             <span>紧凑</span>
             <span>宽松</span>
           </div>
+          <p className="text-xs text-text-sub mt-1">在模板默认留白基础上增减</p>
         </div>
 
         {/* 重置按钮 */}
@@ -200,7 +205,7 @@ const XHSAdjustPanel: React.FC<XHSAdjustPanelProps> = ({
             textAlign: 'left',
             lineHeight: 1.8,
             letterSpacing: 0.5,
-            padding: 24,
+            padding: DEFAULT_XHS_CONFIG.padding,
           })}
           className="w-full py-2 text-sm text-text-sub hover:text-text-main transition-colors"
         >
